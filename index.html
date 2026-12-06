@@ -38,7 +38,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;display:grid;align-items:end;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,7,.55),transparent 30%,transparent 50%,var(--bg) 98%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.55))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,6,7,.7),rgba(6,6,7,.25) 40%,transparent 60%),linear-gradient(180deg,rgba(6,6,7,.55),transparent 30%,transparent 50%,var(--bg) 98%),radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.55))}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,9vh,96px)}
 .hero h1{font-size:clamp(44px,8vw,104px);font-weight:600;letter-spacing:-.02em}
 .hero h1 span{display:block;overflow:hidden}
@@ -47,7 +47,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .hero p{max-width:460px;color:#cfc9c6;font-size:17px;margin:22px 0 30px;opacity:0;animation:fade 1s .6s forwards}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1s .8s forwards}
 .cue{position:absolute;z-index:1;left:50%;bottom:22px;width:22px;height:36px;border:1.5px solid #6d6869;border-radius:12px;transform:translateX(-50%)}
-/* phones: the landscape phone cut sits uncropped at full width, headline below */
+/* phones: the video sits uncropped at full width, headline below */
 @media(max-width:700px){.hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:68px;background:radial-gradient(ellipse 90% 35% at 50% 34%,#2a0709,transparent 72%)}.hero video{position:relative;inset:auto;height:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent)}.hero::after{display:none}.hero .wrap{padding-top:28px;padding-bottom:72px}.hero p{margin:16px 0 26px}}
 .cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--red);animation:cue 1.8s infinite}
 @keyframes rise{to{transform:none}}
@@ -149,8 +149,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </div></nav>
 
 <header class="hero" id="top">
-<video id="hero" muted playsinline preload="auto" aria-hidden="true"></video>
-<script>{const v=document.getElementById('hero'),m=matchMedia('(max-width:700px)').matches;v.poster=m?'assets/poster-mobile.jpg':'assets/poster.jpg';v.src=m?'assets/hero-mobile.mp4':'assets/hero.mp4';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.autoplay=true}</script>
+<video id="hero" src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.getElementById('hero');v.removeAttribute('autoplay');v.pause()}</script>
 <div class="wrap">
 <h1><span><b>Silence,</b></span><span><b>in red.</b></span></h1>
 <p>Sony H9 wireless headphones. Adaptive noise cancelling, deep cushioned comfort and a finish lit like a film set.</p>
